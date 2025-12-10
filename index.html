@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SilentGuard - Acoustic Alert System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+
+    <div id="auth-container">
+        
+        <div id="landing-page" class="auth-page">
+            <div class="bg-white min-h-screen">
+                
+                <header class="container mx-auto px-6 py-5 flex justify-between items-center border-b border-gray-100">
+                    <div class="flex items-center space-x-12">
+                        <div class="flex items-center space-x-2 text-slate-800">
+                            <img src="logo.png" alt="SilentGuard Logo" class="h-8 w-auto"> 
+                            <span class="text-2xl font-bold tracking-tight text-indigo-700">SilentGuard</span>
+                        </div>
+                        <nav class="hidden md:flex space-x-6 text-gray-600 font-medium">
+                            <a href="#features" class="hover:text-indigo-600 transition">Features</a>
+                            <a href="#about-us" class="hover:text-indigo-600 transition">About Us</a>
+                            <a href="#contact" class="hover:text-indigo-600 transition">Contact</a>
+                        </nav>
+                    </div>
+                    <div class="space-x-3">
+                        <button onclick="showAuth('signin-page')" class="px-5 py-2 text-gray-700 font-medium hover:text-indigo-600 transition">Sign In</button>
+                        <button onclick="showAuth('register-page')" class="px-5 py-2 bg-indigo-600 text-white rounded-lg shadow-md hover:bg-indigo-700 transition">Create Account</button>
+                    </div>
+                </header>
+
+                <section class="container mx-auto px-6 py-24 text-center">
+                    <h1 class="text-5xl md:text-6xl font-extrabold text-slate-900 mb-4">
+                        Welcome. <span class="text-indigo-600">Secure your institution's silence.</span>
+                    </h1>
+                    <p class="text-lg text-gray-600">The intelligent solution for monitoring and managing noise levels in sensitive areas.</p>
+                    <button onclick="showAuth('register-page')" class="mt-8 px-8 py-3 bg-indigo-600 text-white rounded-lg shadow-lg font-semibold hover:bg-indigo-700 transition">Get Started</button>
+                </section>
+                
+                <section id="features" class="container mx-auto px-6 py-16">
+                     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                         <div class="p-8 bg-white border border-gray-200 rounded-xl shadow-lg"><h3 class="text-xl font-bold">Real-time Monitoring</h3><p>Track noise levels live across all your zones with visual heatmaps and dashboards.</p></div>
+                         <div class="p-8 bg-white border border-gray-200 rounded-xl shadow-lg"><h3 class="text-xl font-bold">Automated Alerts</h3><p>Set custom rules to trigger visual alerts, email notifications, and security dispatches automatically.</p></div>
+                         <div class="p-8 bg-white border border-gray-200 rounded-xl shadow-lg"><h3 class="text-xl font-bold">Advanced Reporting</h3><p>Gain insights with sound-type classification, peak hour analysis, and downloadable reports.</p></div>
+                     </div>
+                </section>
+
+                <section id="about-us" class="container mx-auto px-6 py-20 bg-gray-50 rounded-xl my-10">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-6 text-center">About SilentGuard</h2>
+                    <div class="max-w-4xl mx-auto text-lg text-gray-700 space-y-4">
+                        <p>SilentGuard is an intelligent acoustic monitoring system designed specifically for environments where silence is paramount, such as libraries, hospitals, and educational facilities. Our core mission is to shift monitoring from reactive intervention to proactive prevention.</p>
+                    </div>
+                </section>
+
+                <section id="contact" class="container mx-auto px-6 py-20">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-6 text-center">Contact SilentGuard Support</h2>
+                    <div class="max-w-3xl mx-auto bg-white p-8 border border-gray-200 rounded-xl shadow-lg grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div><h3 class="text-xl font-semibold text-indigo-600 mb-4">Development Contact</h3><div class="space-y-3 text-gray-700"><p><strong>Email:</strong> <span class="text-slate-900">silentguard.dev@example.com</span></p><p><strong>Phone:</strong> <span class="text-slate-900">+880 1XXXXXXXXX</span></p></div></div>
+                        <div><h3 class="text-xl font-semibold text-indigo-600 mb-4">Quick Inquiry</h3><form action="#" class="space-y-4"><input type="text" placeholder="Your Name" class="input-field"><input type="email" placeholder="Your Email" class="input-field"><textarea placeholder="Your Message" rows="3" class="input-field"></textarea><button type="submit" class="w-full py-3 bg-gray-700 text-white rounded-lg font-semibold hover:bg-gray-800 transition">Send Message</button></form></div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+
+        <div id="signin-page" class="auth-page min-h-screen flex items-center justify-center py-12 px-4 bg-gray-50">
+            <div class="max-w-md w-full space-y-8 bg-white p-10 rounded-2xl shadow-xl border border-slate-100">
+                <div class="text-center"><img src="logo.png" alt="SilentGuard Logo" class="mx-auto h-12 w-auto mb-4"><h2 class="text-3xl font-bold text-slate-900">SilentGuard Login</h2></div>
+                <form id="login-form" class="mt-8 space-y-5" onsubmit="event.preventDefault(); handleLogin();"><input id="login-email" type="email" class="input-field" placeholder="Email Address" required><input id="login-password" type="password" class="input-field" placeholder="Password" required><button type="submit" class="w-full py-3 bg-indigo-600 text-white rounded-xl font-semibold hover:bg-indigo-700 transition shadow-lg">Sign In</button></form>
+            </div>
+        </div>
+        
+        <div id="register-page" class="auth-page min-h-screen flex items-center justify-center py-12 px-4 bg-gray-50">
+            <div class="max-w-md w-full space-y-8 bg-white p-10 rounded-2xl shadow-xl border border-slate-100">
+                <div class="text-center"><img src="logo.png" alt="SilentGuard Logo" class="mx-auto h-12 w-auto mb-4"><h2 class="text-3xl font-bold text-slate-900">SilentGuard Registration</h2></div>
+                <form id="register-form" class="mt-8 space-y-5" onsubmit="event.preventDefault(); handleRegister();"><input id="register-email" type="email" class="input-field" placeholder="Email Address" required><input id="register-password" type="password" class="input-field" placeholder="Password" required><button type="submit" class="w-full py-3 bg-purple-600 text-white rounded-xl font-semibold hover:bg-purple-700 transition shadow-lg">Register</button></form>
+            </div>
+        </div>
+    </div>
+    
+    <div id="app-container" class="flex h-screen overflow-hidden" style="display: none;">
+        
+        <nav id="sidebar" class="w-64 bg-gray-900 text-gray-300 p-4 space-y-2 flex flex-col shadow-2xl relative z-20">
+            <div class="flex items-center space-x-2 mb-6 p-2"><img src="logo.png" alt="SilentGuard Logo" class="h-8 w-auto"><span class="text-xl font-bold text-white">SilentGuard</span></div>
+            <div class="flex-1">
+                <a href="#" onclick="navigateTo('dashboard', this)" class="sidebar-link active flex items-center space-x-3"><span>Dashboard</span></a>
+                <a href="#" onclick="navigateTo('heatmap', this)" class="sidebar-link flex items-center space-x-3"><span>Heatmap Monitoring</span></a>
+                <a href="#" onclick="navigateTo('setup', this)" class="sidebar-link flex items-center space-x-3"><span>Zone Setup</span></a>
+                <a href="#" onclick="navigateTo('reports', this)" class="sidebar-link flex items-center space-x-3"><span>Reports</span></a>
+            </div>
+            <div class="mt-auto border-t border-gray-800 pt-2"><a href="#" onclick="logout()" class="sidebar-link flex items-center space-x-3 text-red-400 hover:bg-gray-800"><span>Log Out</span></a></div>
+        </nav>
+
+        <main id="main-content" class="flex-1 p-6 md:p-10 overflow-auto">
+            
+            <h1 class="text-3xl font-bold text-gray-900 mb-6" id="page-title">Dashboard</h1>
+            
+            <div id="page-dashboard" class="page-content space-y-6">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="stat-card-green p-6 rounded-lg shadow-sm flex items-center justify-between"><div class="text-xl font-medium text-green-700">5</div><div class="text-lg text-gray-700">Active Silent Zones</div></div>
+                    <div class="stat-card-red p-6 rounded-lg shadow-sm flex items-center justify-between"><div class="text-xl font-medium text-red-700" id="active-alerts-count">1</div><div class="text-lg text-gray-700">Current Active Alerts</div></div>
+                </div>
+
+                <div id="priority-alert-box" class="alert-box-prio rounded-lg shadow-md mt-6">
+                    <h2 class="text-xl font-semibold text-red-800 flex items-center mb-4">Priority Alert: Classroom (Zone-3)</h2>
+                    <div class="grid grid-cols-3 gap-4 text-sm">
+                        <div><div class="text-sm text-gray-600">Noise Level</div><div class="text-2xl font-bold text-red-700" id="alert-db-display">96 dB <span class="text-base font-normal text-gray-600">(Threshold: 60 dB)</span></div></div>
+                        <div><div class="text-sm text-gray-600">Detected Sound</div><div class="text-xl font-semibold text-gray-900">Human Speech (Multiple)</div></div>
+                        <div><div class="text-sm text-gray-600">Action Taken</div><div class="text-xl font-semibold text-gray-900">Visual Light On. Notification Sent.</div></div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md mt-6">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-4">Real-time Noise Graph (All Zones Avg)</h2>
+                    <div class="w-full h-64 border-b border-l border-gray-300 relative p-1 flex items-end justify-between" id="bar-chart-container">
+                         <div class="absolute w-full border-t border-red-500 border-dashed" style="bottom: 50%; right: 0;">
+                             <span class="absolute right-0 top-[-20px] text-xs text-red-500 font-medium">Avg. Threshold (50 dB)</span>
+                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="page-heatmap" class="page-content hidden space-y-6">
+                <h1 class="text-3xl font-bold text-gray-900 mb-6">Heatmap Monitoring</h1>
+                
+                <div class="flex space-x-4 border-b border-gray-200 mb-6">
+                    <a href="#" onclick="navigateToHeatmapTab('Library', this)" class="heatmap-tab active-tab bg-blue-50 text-blue-600 font-semibold border-b-2 border-blue-600 pb-3 transition">Library</a>
+                    <a href="#" onclick="navigateToHeatmapTab('Classroom', this)" class="heatmap-tab text-gray-600 font-medium hover:text-blue-600 pb-3 transition">Classroom</a>
+                    <a href="#" onclick="navigateToHeatmapTab('Lab', this)" class="heatmap-tab text-gray-600 font-medium hover:text-blue-600 pb-3 transition">Lab</a>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                    <div class="lg:col-span-3 bg-white p-4 rounded-lg shadow-md border border-gray-200">
+                        <h2 class="text-xl font-bold text-gray-800 mb-3" id="floor-plan-title">Library Floor Plan</h2>
+                        <div id="heatmap-floor-plan-container" class="floor-plan-container shadow-inner">
+                            <h3 class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-2xl font-light text-gray-300">Library Floor Plan</h3>
+                        </div>
+                    </div>
+                    <div class="w-full lg:col-span-1 bg-white p-4 rounded-lg shadow-md space-y-3">
+                        <h2 class="text-xl font-semibold text-gray-900 border-b pb-2 mb-3">Live Noise Levels</h2>
+                        <div id="live-noise-panel" class="space-y-4"><div class="p-3 rounded-lg border border-gray-200">Loading...</div></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="page-setup" class="page-content hidden"><div class="bg-white p-10 rounded-2xl shadow text-center text-slate-400">Zone Configuration Page</div></div>
+            <div id="page-reports" class="page-content hidden"><div class="bg-white p-10 rounded-2xl shadow text-center text-slate-400">Reports Page Content</div></div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
